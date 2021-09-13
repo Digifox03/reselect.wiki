@@ -1,13 +1,11 @@
-# Reselect Manual (draft 1)
-
-## Target audience and Required knowledge
+# Target audience and Required knowledge
 
 This manual is aimed at resource pack creators.
 It assumes that the basic concepts of resource packs such as
 identifiers, namespaces, overriding and how identifiers map to paths
 are already understood.
 
-## Structure of a resource pack utilizing Reselect
+# Structure of a resource pack utilizing Reselect
 
 The reselect mod defines two kinds of files: `.reselect` files
 and the special file `reselect:reselect.json`.
@@ -32,7 +30,7 @@ The Varied Mob Texture mod is used to dynamically determine which
 texture to use for each entity, based on their characteristics such
 as age, position, custom name, their current biome, etc.
 
-## The Reselect Language
+# The Reselect Language
 
 The Reselect Language is a simplified programming language created
 with the main purpose of being easy to use for people without much
@@ -47,7 +45,7 @@ take information about an entity and produce an identifier. The Varied
 Mob Textures mod uses these scripts by invoking them each frame to 
 determine which texture should be used for each entity.
 
-### A simple script
+## A simple script
 
 Let's create a very simple script. The goal of this script is to
 instruct the Varied Mod Texture mod to replace the zombies texture
@@ -65,7 +63,7 @@ This file now has to be located at `vmt:zombie` (note that references
 to `.reselect` files always omit the extension, so the file actually is
 `vmt:zombie.reselect`)
 
-### Making use of our input
+## Making use of our input
 
 The previous script is quite useless since it is as good as simply
 overriding the zombie's texture with steve's. Our next script will
@@ -142,7 +140,7 @@ end
 Thanks to this change to the script script our pack will be better
 citizen in the world of resource packs.
 
-### Even more conditions
+## Even more conditions
 
 Now that out script can use Steve's texture when it's name Steve, we
 can expand it to use Alex's texture when it's name is Alex. The first
@@ -192,7 +190,7 @@ else
 end
 ```
 
-### Case trouble
+## Case trouble
 
 The script we build until now has another issue you may have noticed,
 if the zombie is named "steve" or "sTeve" instead of "Steve" it doesn't
@@ -225,7 +223,7 @@ end
 There we go, our new script now works with all possible casing the
 player may wish to use.
 
-### Don't repeat yourself!
+## Don't repeat yourself!
 
 You may be wondering, is there a way to not write the same thing over
 and over again? The answer is yes, it's the `let` expression.
