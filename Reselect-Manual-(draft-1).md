@@ -1,9 +1,9 @@
 # Target audience and Required knowledge
 
-This manual is aimed at resource pack creators.
-It assumes that the basic concepts of resource packs such as
-identifiers, namespaces, overriding and how identifiers map to paths
-are already understood.
+The target audience for this manual are resource pack creators.
+This manual assumes that the reader in already familiar with the basic
+concepts of resource packs like identifiers, namespaces, overriding and
+how identifiers map to paths.
 
 # Structure of a resource pack utilizing Reselect
 
@@ -11,22 +11,21 @@ The reselect mod defines two kinds of files: `.reselect` files
 and the special file `reselect:reselect.json`.
 
 `reselect:reselect.json`, like `minecraft:sounds.json`, is merged with
-the same file from packs below instead of overriding them. This file
-is used mainly by mods which use reselect as a library and is
-sometimes used also by resource pack creators for more advanced
-features that we will cover later in this manual.
+the same file from packs below instead of overriding them.
+mods which use reselect and sometimes resource pack creators use this
+to access more advanced features of the reselect mod.
 
-Reselect does not define any `.reselect` file; instead those files
-are defined by the mods which make use of Reselect. For information on
-the specifics of which files are defined, how they are used and which
-special functions are available in them consult the documentation
-of the mod your resource pack is targeted to.
+Reselect does not define any `.reselect` file, instead mods which make
+use of reselect define the `.reselect` files they are going to need. 
+Information about which files a pack can override, how they are used and
+which special functions are available, you must consult the
+documentation of the mod your pack targets.
 
-For the purposes of this manual we will use the Varied Mob Texture mod
-as a target mod; but the concepts that we will use for this mod will
-also apply for most other reselect based mods.
+For the purposes of this manual, we will use the Varied Mob Texture mod
+as a target mod. The concepts that we will use for this mod will also
+apply for most other reselect based mods.
 
-The Varied Mob Texture mod is used to dynamically determine which 
+The Varied Mob Texture uses reselect to dynamically determine which
 texture to use for each entity, based on their characteristics such
 as age, position, custom name, their current biome, etc.
 
@@ -34,15 +33,15 @@ as age, position, custom name, their current biome, etc.
 
 The Reselect Language is a simplified programming language created
 with the main purpose of being easy to use for people without much
-prior technical knowledge while still allowing the expression of 
+prior technical knowledge while still allowing the expression of
 advanced concepts.
 
 A Reselect script basically is a "function", as it takes some
 information as input, and produces other information as an output.
 
 For example the Reselect scripts used in the Varied Mob Textures mod
-take information about an entity and produce an identifier. The Varied 
-Mob Textures mod uses these scripts by invoking them each frame to 
+take information about an entity and produce an identifier. The Varied
+Mob Textures mod uses these scripts by invoking them each frame to
 determine which texture should be used for each entity.
 
 ## A simple script
@@ -67,9 +66,8 @@ to `.reselect` files always omit the extension, so the file actually is
 
 The previous script is quite useless since it is as good as simply
 overriding the zombie's texture with steve's. Our next script will
-instead do the following: if the zombie's custom name is Steve then
-we want to use steve's texture, but, if it is not, we simply want to
-leave the texture as is.
+instead do the following: use steve's texture when the zombie name is
+steve, or leave everything as normal whet it is not.
 
 To do this we need to use the `if then else` expression, it looks
 like this
@@ -101,13 +99,12 @@ to use the input the Varied Mob Textures mod is going to give us.
 Out input is the variable `zombie` and we want to get the custom name
 from it, which is done like this: `zombie.name`
 
-The next step is checking if the name is Steve or not, we can do that
-with the equality operator `==` (note that there are 2 `=`, only one
-won't work) which will evaluate to true when the right hand side and 
-the left hand side are equal.
+The next step is checking if the name is Steve or not. To do that
+we will use the equality operator `==` (note that there are 2 `=`, only
+one won't work). The equality operator will evaluate to true when the
+right-hand side, and the left-hand side are equal.
 
 Putting everything together we get this.
-
 
 ```reselect
 if zombie.name == "Steve" then
@@ -117,15 +114,15 @@ else
 end
 ```
 
-Note that out script has a little issue: We want out pack to behave as
+Note that out script has a little issue: We want our pack to behave as
 if it wasn't there when the zombie's custom name is not Steve. Which is
 what we get when we are the only pack loaded, but when there are other
-packs, the result will be the zombie texture even if other packs would
-have changed it.
+packs, the result will be the zombie texture even if other packs had
+changed it.
 
 The solution is quite simple, we have to use the `super` expression
-instead of specifying the texture of the directly zombie.
-The `super` expression does exactly what we want, it delegates the job
+instead of directly specifying the texture of the zombie.
+The `super` expression does exactly what we want. It delegates the job
 of deciding what the result should be to the pack below, or to use the
 default behaviour if there are no packs below ours.
 
@@ -137,8 +134,8 @@ else
 end
 ```
 
-Thanks to this change to the script script our pack will be better
-citizen in the world of resource packs.
+Thanks to this change to the script our pack will be better citizen in
+the world of resource packs.
 
 ## Even more conditions
 
@@ -158,12 +155,11 @@ else
 end
 ```
 
-This script is going to work fine and do exactly what we wanted, but
-there is already a lot of clutter, if we wanted to have 10 options
-out script would quickly become a mess of nested `if then else`
-expressions. But since having many options is a common occurrence, there
-is a special syntax for it: `elseif`. This is how our script looks
-using the `elseif` syntax.
+
+This script is going to work fine and do exactly what we wanted at the
+cost of clutter. Fortunately since having many options is common, there
+is a special syntax to avoid nesting too many `if then else`s.
+The syntax for it is `elseif`, this is how our script will look with it:
 
 ```reselect
 if zombie.name == "Steve" then
@@ -175,8 +171,8 @@ else
 end
 ```
 
-There is no limit to how many `elseif` can be used, let's add an option
-so zombie named Dry look like husks
+The `elseif` allows to have as many options as one needs.
+Let's add another option: a zombie named Dry will look like a husk.
 
 ```reselect
 if zombie.name == "Steve" then
@@ -193,17 +189,16 @@ end
 ## Case trouble
 
 The script we build until now has another issue you may have noticed,
-if the zombie is named "Steve" or "sTeve" instead of "steve" it doesn't
-work! We want it to work no matter what weird casing the user decides to
-use, but we can't add an option for every possible case, we have to use
+if the zombie's name is "Steve" instead of "steve" it doesn't work!
+We want it to work no matter what weird casing the user decides to
+use, but we can't add an option for every possible case! We have to use
 another approach, we have to eliminate the casing from the name.
 
 To do this we can use a function, it takes a string which may contain
 uppercase characters, and returns one with uppercase characters
 converted to their lowercase counterpart. The function we need is
 called `lowercase` and we can use like this: `lowercase(zombie.name)`
-or we can use it like this `zombie.name.lowercase`. Both syntaxes are
-interchangeable and you can use the one you prefer.
+or we can use it like this `zombie.name.lowercase`.
 
 A little note, the same applies to `zombie.name` which can also be
 written as `name(zombie)`, try to use the one which is easier to read!
@@ -220,10 +215,12 @@ else
 end
 ```
 
-There we go, our new script now works with all possible casing the
-player may wish to use.
+Our new script now works with all possible casing the player may wish to
+use.
 
 ## Don't repeat yourself!
+
+... this section is unfinished ...
 
 You may be wondering, is there a way to not write the same thing over
 and over again? The answer is yes, it's the `let` expression.
