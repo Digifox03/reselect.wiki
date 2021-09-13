@@ -34,13 +34,13 @@ as age, position, custom name, their current biome, etc.
 
 The Reselect Language is a simplified programming language created
 with the main purpose of being easy to use for people without much
-prior tecnical knowledge while still allowing the expression of 
+prior technical knowledge while still allowing the expression of 
 advanced concepts.
 
 A Reselect script basically is a "function", as it takes some
 information as input, and produces other information as an output.
 
-For example the Reselect scripts used in the Varied Mod Textures mod
+For example the Reselect scripts used in the Varied Mob Textures mod
 take information about an entity and produce an identifier. The Varied 
 Mob Textures mod uses these scripts by invoking them each frame to 
 determine which texture should be used for each entity.
@@ -124,7 +124,7 @@ packs, the result will be the zombie texture even if other packs would
 have changed it.
 
 The solution is quite simple, we have to use the `super` expression
-instead of specifing the texture of the directly zombie.
+instead of specifying the texture of the directly zombie.
 The `super` expression does exactly what we want, it delegates the job
 of deciding what the result should be to the pack below, or to use the
 default behaviour if there are no packs below ours.
@@ -144,7 +144,7 @@ citizen in the world of resource packs.
 
 Now that out script can use Steve's texture when it's name Steve, we
 can expand it to use Alex's texture when it's name is Alex. The first
-approach, using what we learned untill now may look like this:
+approach, using what we learned until now may look like this:
 
 ```reselect
 if zombie.name == "Steve" then
@@ -161,7 +161,7 @@ end
 This script is going to work fine and do exactly what we wanted, but
 there is already a lot of clutter, if we wanted to have 10 options
 out script would quickly become a mess of nested `if then else`
-expressions. But since having many options is a common occurence, there
+expressions. But since having many options is a common occurrence, there
 is a special syntax for it: `elseif`. This is how our script looks
 using the `elseif` syntax.
 
@@ -200,20 +200,20 @@ another approach, we have to eliminate the casing from the name.
 
 To do this we can use a function, it takes a string which may contain
 uppercase characters, and returns one with uppercase characters
-convereted to their lowercase counterpart. The function we need is
+converted to their lowercase counterpart. The function we need is
 called `lowercase` and we can use like this: `lowercase(zombie.name)`
 or we can use it like this `zombie.name.lowercase`. Both syntaxes are
-interchangable and you can use the one you prefer.
+interchangeable and you can use the one you prefer.
 
 A little note, the same applies to `zombie.name` which can also be
 written as `name(zombie)`, try to use the one which is easier to read!
 
 ```reselect
-if lowercase(zombie.name) == "Steve" then
+if lowercase(zombie.name) == "steve" then
     "minecraft:textures/entity/steve.png"
-elseif lowercase(zombie.name) == "Alex" then
+elseif lowercase(zombie.name) == "alex" then
     "minecraft:textures/entity/alex.png"
-elseif lowercase(zombie.name) == "Dry" then
+elseif lowercase(zombie.name) == "dry" then
     "minecraft:textures/entity/zombie/husk.png"
 else
     super
@@ -227,18 +227,18 @@ player may wish to use.
 
 You may be wondering, is there a way to not write the same thing over
 and over again? The answer is yes, it's the `let` expression.
-It allows you to define shortands for longer expressions,
+It allows you to define shorthand terms for longer expressions,
 here is how you may use it in the previous script.
 
 ```reselect
 let
     name := lowercase(zombie.name)
 in
-    if name == "Steve" then
+    if name == "steve" then
         "minecraft:textures/entity/steve.png"
-    elseif name == "Alex" then
+    elseif name == "alex" then
         "minecraft:textures/entity/alex.png"
-    elseif name == "Dry" then
+    elseif name == "dry" then
         "minecraft:textures/entity/zombie/husk.png"
     else
         super
