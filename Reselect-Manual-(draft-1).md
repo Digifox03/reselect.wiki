@@ -193,7 +193,7 @@ end
 ## Case trouble
 
 The script we build until now has another issue you may have noticed,
-if the zombie is named "steve" or "sTeve" instead of "Steve" it doesn't
+if the zombie is named "Steve" or "sTeve" instead of "steve" it doesn't
 work! We want it to work no matter what weird casing the user decides to
 use, but we can't add an option for every possible case, we have to use
 another approach, we have to eliminate the casing from the name.
