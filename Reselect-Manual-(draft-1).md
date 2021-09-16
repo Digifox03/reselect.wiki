@@ -12,7 +12,7 @@ and the special file `reselect:reselect.json`.
 
 `reselect:reselect.json`, like `minecraft:sounds.json`, is merged with
 the same file from packs below instead of overriding them.
-mods which use reselect and sometimes resource pack creators use this
+Mods which use reselect and sometimes resource pack creators use this
 to access more advanced features of the reselect mod.
 
 Reselect does not define any `.reselect` file, instead mods which make
@@ -48,7 +48,7 @@ determine which texture should be used for each entity.
 
 Let's create a very simple script. The goal of this script is to
 instruct the Varied Mod Texture mod to replace the zombies texture
-with steve's texture
+with Steve's texture.
 
 ```reselect
 "minecraft:textures/entity/steve.png"
@@ -56,7 +56,7 @@ with steve's texture
 
 This is a trivial script, as it completely ignores all input
 and immediately produces an output, in this case our output
-is the identifier for steve's texture.
+is the identifier for Steve's texture.
 
 This file now has to be located at `vmt:zombie` (note that references
 to `.reselect` files always omit the extension, so the file actually is
@@ -65,9 +65,9 @@ to `.reselect` files always omit the extension, so the file actually is
 ## Making use of our input
 
 The previous script is quite useless since it is as good as simply
-overriding the zombie's texture with steve's. Our next script will
-instead do the following: use steve's texture when the zombie name is
-steve, or leave everything as normal whet it is not.
+overriding the zombie's texture with Steve's. Our next script will
+instead do the following: use Steve's texture when the zombie name is
+Steve, or leave everything as normal whet it is not.
 
 To do this we need to use the `if then else` expression, it looks
 like this
@@ -83,7 +83,7 @@ end
 Thanks to this construct, `<option1>` will be selected when
 `<condition>` is true, `<option2>` will be used when it is false.
 Our options are `minecraft:textures/entity/steve.png` and
-`minecraft:textures/entity/zombie/zombie.png` so we put them in.
+`minecraft:textures/entity/zombie/zombie.png`, so we put them in.
 
 ```reselect
 if <condition> then
@@ -96,7 +96,7 @@ end
 Now we have to fill in the condition, to do this we need to know how
 to use the input the Varied Mob Textures mod is going to give us.
 
-Out input is the variable `zombie` and we want to get the custom name
+Out input is the variable `zombie`, and we want to get the custom name
 from it, which is done like this: `zombie.name`
 
 The next step is checking if the name is Steve or not. To do that
@@ -140,7 +140,7 @@ the world of resource packs.
 ## Even more conditions
 
 Now that out script can use Steve's texture when it's name Steve, we
-can expand it to use Alex's texture when it's name is Alex. The first
+can expand it to use Alex's texture when its name is Alex. The first
 approach, using what we learned until now may look like this:
 
 ```reselect
@@ -189,7 +189,7 @@ end
 ## Case trouble
 
 The script we build until now has another issue you may have noticed,
-if the zombie's name is "Steve" instead of "steve" it doesn't work!
+if the zombie's name is "Steve" instead of "Steve" it doesn't work!
 We want it to work no matter what weird casing the user decides to
 use, but we can't add an option for every possible case! We have to use
 another approach, we have to eliminate the casing from the name.
@@ -197,8 +197,8 @@ another approach, we have to eliminate the casing from the name.
 To do this we can use a function, it takes a string which may contain
 uppercase characters, and returns one with uppercase characters
 converted to their lowercase counterpart. The function we need is
-called `lowercase` and we can use like this: `lowercase(zombie.name)`
-or we can use it like this `zombie.name.lowercase`.
+`lowercase`, and we can use like this: `lowercase(zombie.name)` or we
+can use it like this `zombie.name.lowercase`.
 
 A little note, the same applies to `zombie.name` which can also be
 written as `name(zombie)`, try to use the one which is easier to read!
