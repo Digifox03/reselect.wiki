@@ -202,13 +202,15 @@ end
 ```
 
 In a script, a function can be called in two ways.
-First, we can call it like we called `zombie.name`, or, more generally, `parameter.function` For our example function that we defined above, we could call `5.f` to make the function apply to the number 5.
-Second, we can call it like so: `f(5)` - this does the same thing
+First, we can call it like we called `zombie.name`, or, more generally, `parameter.function` For our example function that we defined above, we could call `x.f` to make the function apply to the number 5.
+Second, we can call it like so: `f(x)` - this does the same thing
 
 Function outputs can also be used as parameters for functions. If we have a function `f` that takes one parameter, and a function `g` that takes a parameter of the same type that `f` outputs, then we can call `f` on a variable `a` then call `g` on the output of `f` as such: `g(f(a))`
 We can also call this using the `parameter.function` syntax applied twice: `a.f.g`
 
 These methods of calling functions can be combined if you wish. As an example, the syntax: `a.f(1, 2).g(“xyz”)` will call the function `f` on the parameters 1, 2, and `a`, then pass the output as a parameter to `g` along with another parameter, the string “xyz”. An identical statement is: `g(f(a, 1, 2), “xyz”)`
+
+An important note with the `parameter.function` syntax: the parameter that is passed must be a name of a variable - `5.f`, `"xyz".f`, and `true.f` are all invalid because they do not pass a variable into the function. Even though `true` may look like a name, it is in fact a boolean constant. It would also be invalid to name a variable `true` for the same reason.
 
 ## Case trouble
 
