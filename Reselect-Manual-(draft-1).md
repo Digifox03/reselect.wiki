@@ -189,13 +189,17 @@ end
 ## Functions
 
 A function is an operator that returns specific inputs and returns specific outputs. Functions can be defined by both scripts and by the mod. The `name` function that was called in the previous examples is a function that is defined by the Varied Mob Textures mod. To define a function in a script, you can use the syntax:
-```let f(a) = a * a in
+```reselect
+let f(a) = a * a in
 [whatever your script is]
-end```
+end
+```
 This function takes in a number input (the parameter) and squares it. Note that the script will be invalid if you try to give this function an input which is not a number. Functions can be defined to have multiple parameters. We can define as such:
-```let f(a, b, c) = [something] in
+```reselect
+let f(a, b, c) = [something] in
 [whatever your script is]
-end```
+end
+```
 
 In a script, a function can be called in two ways.
 First, we can call it like we called `zombie.name`, or, more generally, `parameter.function`. For our example function that we defined above, we could call `5.f` to make the function apply to the number 5.
