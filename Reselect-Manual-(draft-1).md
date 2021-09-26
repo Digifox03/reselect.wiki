@@ -202,7 +202,7 @@ end
 ```
 
 In a script, a function can be called in two ways.
-First, we can call it like we called `zombie.name`, or, more generally, `parameter.function`. For our example function that we defined above, we could call `5.f` to make the function apply to the number 5.
+First, we can call it like we called `zombie.name`, or, more generally, `parameter.function` For our example function that we defined above, we could call `5.f` to make the function apply to the number 5.
 Second, we can call it like so: `f(5)` - this does the same thing
 
 Function outputs can also be used as parameters for functions. If we have a function `f` that takes one parameter, and a function `g` that takes a parameter of the same type that `f` outputs, then we can call `f` on a variable `a` then call `g` on the output of `f` as such: `g(f(a))`
@@ -213,7 +213,7 @@ These methods of calling functions can be combined if you wish. As an example, t
 ## Case trouble
 
 The script we build until now has another issue you may have noticed,
-if the zombie's name is "Steve" instead of "Steve" it doesn't work!
+if the zombie's name is "stEve" instead of "Steve" it doesn't work!
 We want it to work no matter what weird casing the user decides to
 use, but we can't add an option for every possible case! We have to use
 another approach, we have to eliminate the casing from the name.
