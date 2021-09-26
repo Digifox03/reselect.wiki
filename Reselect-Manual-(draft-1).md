@@ -208,7 +208,7 @@ Second, we can call it like so: `f(5)` - this does the same thing
 Function outputs can also be used as parameters for functions. If we have a function `f` that takes one parameter, and a function `g` that takes a parameter of the same type that `f` outputs, then we can call `f` on a variable `a` then call `g` on the output of `f` as such: `g(f(a))`
 We can also call this using the `parameter.function` syntax applied twice: `a.f.g`
 
-These methods of calling functions can be combined if you wish. As an example, the syntax: `a.f(1, 2).g(“xyz”) will call the function `f` on the parameters 1, 2, and `a`, then pass the output as a parameter to `g` along with another parameter, the string “xyz”. An identical statement is: `g(f(a, 1, 2), “xyz”)`
+These methods of calling functions can be combined if you wish. As an example, the syntax: `a.f(1, 2).g(“xyz”)` will call the function `f` on the parameters 1, 2, and `a`, then pass the output as a parameter to `g` along with another parameter, the string “xyz”. An identical statement is: `g(f(a, 1, 2), “xyz”)`
 
 ## Case trouble
 
