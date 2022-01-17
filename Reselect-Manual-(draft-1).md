@@ -1,6 +1,6 @@
-# Target audience and Required knowledge
-
 # THIS DRAFT IS OUTDATED
+
+# Target audience and Required knowledge
 
 The target audience for this manual are resource pack creators.
 This manual assumes that the reader in already familiar with the basic
